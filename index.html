@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#e41896">
+    <title>Bienvenido Unidad Educativa</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="landing">
+
+    <main class="landing-card">
+        <div class="landing-brand">
+            <span class="brand-mark"><img src="assets/img/escudocerradura.png" alt="Kardex Unidad Educativa" class="brand-logo"></span>
+            <span class="brand-text">
+                <strong>Kardex Unidad Educativa</strong>
+                <span>Sistema de control escolar de Faltas en Aula</span>
+            </span>
+        </div>
+
+        <div class="hero">
+            <span class="hero-badge">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/>
+                </svg>
+                Acceso al sistema
+            </span>
+            <h1>Bienvenido a <span class="grad">Kardex de Control Estudiantil</span></h1>
+            <p>Selecciona cómo deseas ingresar. El modo administrativo te permitirá gestionar el registro de usuarios del sistema. El modo invitado te permitira ver si un estudiante tiene algun registro en el kardex</p>
+        </div>
+
+        <div class="choice-grid">
+            <a class="choice choice-admin" href="login.html">
+                <span class="choice-icon">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.2"/>
+                    </svg>
+                </span>
+                <span class="choice-body">
+                    <strong>Iniciar como administrativo</strong>
+                    <span>Acceso con usuario y contraseña</span>
+                </span>
+                <span class="choice-arrow">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>
+                    </svg>
+                </span>
+            </a>
+
+            <a class="choice choice-guest" href="guest.html">
+                <span class="choice-icon">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/>
+                    </svg>
+                </span>
+                <span class="choice-body">
+                    <strong>Iniciar como invitado o Padre de Familia</strong>
+                    <span>Consulta el kardex de un estudiante con su código QR o con código y CI</span>
+                </span>
+                <span class="choice-arrow">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>
+                    </svg>
+                </span>
+            </a>
+        </div>
+
+        <!-- Mensaje de sesión (deshabilitado en versión estática) -->
+        <!-- <p class="landing-continue">
+            Ya tienes una sesión abierta como <strong>Admin</strong>.
+            <a href="pages/dashboard.html">Continuar al panel</a>
+        </p> -->
+    </main>
+
+    <footer class="landing-footer">
+        Desarrollado por Jaime Basilio Gutierrez Mamani
+    </footer>
+
+</body>
+</html>

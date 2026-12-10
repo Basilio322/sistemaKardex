@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1628">
+    <title>Panel de control · Kardex Cole</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/diferente.css">
+    <style>
+        /* Estilos del acordeón del sidebar */
+        .sidebar-group {
+            margin-bottom: 4px;
+        }
+        
+        .sidebar-group-trigger {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 10px 16px;
+            background: transparent;
+            border: 0;
+            color: #94a3b8;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+            border-radius: 8px;
+        }
+        
+        .sidebar-group-trigger:hover {
+            color: #f8fafc;
+            background: rgba(255,255,255,0.03);
+        }
+
+        .sidebar-group-trigger.is-active {
+            color: #f8fafc;
+        }
+
+        .sidebar-group-trigger-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-group-trigger-content svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-chevron {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+            fill: currentColor;
+        }
+
+        .sidebar-group-trigger[aria-expanded="true"] .sidebar-chevron {
+            transform: rotate(180deg);
+        }
+
+        .sidebar-submenu {
+            overflow: hidden;
+            max-height: 0;
+            opacity: 0;
+            transition: max-height 0.3s ease-out, opacity 0.25s ease-out;
+            padding-left: 12px;
+        }
+
+        .sidebar-submenu.is-open {
+            opacity: 1;
+            max-height: 500px;
+        }
+
+        .sidebar-submenu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px 8px 42px;
+            color: #94a3b8;
+            font-size: 13px;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.15s ease;
+            margin: 2px 0;
+        }
+
+        .sidebar-submenu a:hover {
+            color: #fff;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .sidebar-submenu a.active {
+            color: #93c5fd;
+            background: rgba(59, 130, 246, 0.1);
+            font-weight: 500;
+        }
+
+        .sidebar-submenu a svg {
+            width: 16px;
+            height: 16px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body class="dashboard-body">
+<div class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <a class="sidebar-brand" href="dashboard.html">
+            <span class="brand-mark">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l7 3v5c0 4.4-2.9 8.2-7 9.5C7.9 19.2 5 15.4 5 11V6l7-3z"/><path d="M9 12l2 2 4-4"/>
+                </svg>
+            </span>
+            <span class="brand-text">
+                <strong>Kardex Cole</strong>
+                <span>Panel admin</span>
+            </span>
+        </a>
+
+        <nav class="sidebar-nav" aria-label="Navegación principal">
+            
+            <a class="nav-link active" href="dashboard.html">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>
+                </svg>
+                Panel de control
+            </a>
+
+            <!-- Grupo: Usuarios -->
+            <div class="sidebar-group">
+                <button class="sidebar-group-trigger" type="button" aria-expanded="false" data-sidebar-toggle>
+                    <span class="sidebar-group-trigger-content">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3 3 0 0 1 0 5.6"/><path d="M18 14.6c2.4.5 4 2.4 4 5.4"/>
+                        </svg>
+                        Usuarios
+                    </span>
+                    <svg class="sidebar-chevron" viewBox="0 0 24 24">
+                        <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+                    </svg>
+                </button>
+                <div class="sidebar-submenu">
+                    <a href="usuarios.html">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3 3 0 0 1 0 5.6"/><path d="M18 14.6c2.4.5 4 2.4 4 5.4"/>
+                        </svg>
+                        Lista de usuarios
+                    </a>
+                    <a href="roles.html">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3l7 3v5c0 4.4-2.9 8.2-7 9.5C7.9 19.2 5 15.4 5 11V6l7-3z"/><path d="M9 12l2 2 4-4"/>
+                        </svg>
+                        Roles y permisos
+                    </a>
+                </div>
+            </div>
+
+            <!-- Grupo: Registro de datos -->
+            <div class="sidebar-group">
+                <button class="sidebar-group-trigger" type="button" aria-expanded="false" data-sidebar-toggle>
+                    <span class="sidebar-group-trigger-content">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/>
+                        </svg>
+                        Registro de datos
+                    </span>
+                    <svg class="sidebar-chevron" viewBox="0 0 24 24">
+                        <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+                    </svg>
+                </button>
+                <div class="sidebar-submenu">
+                    <a href="estudiantes.html">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3 3 0 0 1 0 5.6"/><path d="M18 14.6c2.4.5 4 2.4 4 5.4"/>
+                        </svg>
+                        Lista de niños/niñas
+                    </a>
+                    <a href="apoderados.html">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3 3 0 0 1 0 5.6"/><path d="M18 14.6c2.4.5 4 2.4 4 5.4"/>
+                        </svg>
+                        Lista de padres/tutores
+                    </a>
+                </div>
+            </div>
+
+            <!-- Grupo: Registro de personal -->
+            <div class="sidebar-group">
+                <button class="sidebar-group-trigger" type="button" aria-expanded="false" data-sidebar-toggle>
+                    <span class="sidebar-group-trigger-content">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-4 9 4-9 4-9-4z"/><path d="M7 11.5V16c0 1.5 2.2 2.5 5 2.5s5-1 5-2.5v-4.5"/><path d="M21 9v5"/>
+                        </svg>
+                        Registro de personal
+                    </span>
+                    <svg class="sidebar-chevron" viewBox="0 0 24 24">
+                        <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+                    </svg>
+                </button>
+                <div class="sidebar-submenu">
+                    <a href="docentes.html">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-4 9 4-9 4-9-4z"/><path d="M7 11.5V16c0 1.5 2.2 2.5 5 2.5s5-1 5-2.5v-4.5"/><path d="M21 9v5"/>
+                        </svg>
+                        Lista de docentes
+                    </a>
+                    <a href="asesorias.html">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 12l2 2 4-4"/>
+                        </svg>
+                        Lista de asesorías
+                    </a>
+                    <a href="materias.html">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/><path d="M8 7h8M8 10h5"/>
+                        </svg>
+                        Lista de materias
+                    </a>
+                </div>
+            </div>
+
+            <!-- Grupo: Registro general -->
+            <div class="sidebar-group">
+                <button class="sidebar-group-trigger" type="button" aria-expanded="false" data-sidebar-toggle>
+                    <span class="sidebar-group-trigger-content">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.4-1.6 1.7-2.5 3.2-2.5s2.8.9 3.2 2.5"/><path d="M15 10h3M15 13.5h3"/>
+                        </svg>
+                        Registro general
+                    </span>
+                    <svg class="sidebar-chevron" viewBox="0 0 24 24">
+                        <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+                    </svg>
+                </button>
+                <div class="sidebar-submenu">
+                    <a href="inscripciones.html">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.4-1.6 1.7-2.5 3.2-2.5s2.8.9 3.2 2.5"/><path d="M15 10h3M15 13.5h3"/>
+                        </svg>
+                        Lista de inscripciones
+                    </a>
+                    <a href="kardex.html">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 12l2 2 4-4"/>
+                        </svg>
+                        Kardex
+                    </a>
+                    <a href="gestion.html">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>
+                        </svg>
+                        Gestión escolar
+                    </a>
+                </div>
+            </div>
+
+            <span class="nav-label" style="margin-top: 16px;">Accesos</span>
+            <a class="nav-link" href="../guest.html">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+                Vista de invitado
+            </a>
+            <a class="nav-link" href="../index.html">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h9"/>
+                </svg>
+                Cerrar sesión
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-main">
+        
+        <!-- Topbar -->
+        <header class="topbar">
+            <button class="menu-toggle" aria-label="Abrir menú" id="menu-toggle">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+            </button>
+
+            <div class="topbar-actions">
+                <div class="user-menu">
+                    <button class="user-menu-trigger" aria-label="Menú de usuario">
+                        <span class="user-avatar">A</span>
+                        <span class="user-name">
+                            <strong>Administrador</strong>
+                            <small>Administrador</small>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <div class="app-content">
+            
+            <div class="page-head">
+                <div>
+                    <h2>Resumen general</h2>
+                    <p>Hola, Administrador. Este es el estado actual del sistema.</p>
+                </div>
+                <div class="page-head-actions">
+                    <a href="usuarios.html" class="btn btn-outline btn-sm">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3 3 0 0 1 0 5.6"/><path d="M18 14.6c2.4.5 4 2.4 4 5.4"/>
+                        </svg>
+                        Ver usuarios
+                    </a>
+                    <a href="usuarios.html" class="btn btn-primary btn-sm">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+                        Registrar usuario
+                    </a>
+                </div>
+            </div>
+
+            <!-- Gestión activa -->
+            <div class="gestion-mini">
+                <span class="gestion-mini-icon">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>
+                    </svg>
+                </span>
+                <span class="gestion-mini-copy">
+                    <strong>Gestión abierta: Gestión 2024</strong>
+                    <small>Del 01/02/2024 al 31/12/2024</small>
+                </span>
+                <a href="gestion.html" class="card-link">
+                    Ver gestión
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Stats Grid -->
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3 3 0 0 1 0 5.6"/><path d="M18 14.6c2.4.5 4 2.4 4 5.4"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <p class="stat-label">Usuarios registrados</p>
+                    <p class="stat-value">12</p>
+                    <p class="stat-foot">10 activos · 2 inactivos</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 9l9-4 9 4-9 4-9-4z"/><path d="M7 11.5V16c0 1.5 2.2 2.5 5 2.5s5-1 5-2.5v-4.5"/><path d="M21 9v5"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <p class="stat-label">Docentes registrados</p>
+                    <p class="stat-value">28</p>
+                    <p class="stat-foot">25 activos · 3 inactivos</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3 3 0 0 1 0 5.6"/><path d="M18 14.6c2.4.5 4 2.4 4 5.4"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <p class="stat-label">Niños y niñas</p>
+                    <p class="stat-value">450</p>
+                    <p class="stat-foot">420 activos · 30 inactivos</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon violet">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <p class="stat-label">Padres/Tutores</p>
+                    <p class="stat-value">380</p>
+                    <p class="stat-foot">420 estudiantes activos</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon accent">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.4-1.6 1.7-2.5 3.2-2.5s2.8.9 3.2 2.5"/><path d="M15 10h3M15 13.5h3"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <p class="stat-label">Inscripciones</p>
+                    <p class="stat-value">450</p>
+                    <p class="stat-foot">420 activos · 420 estudiantes</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon amber">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/><path d="M8 7h8M8 10h5"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <p class="stat-label">Materias</p>
+                    <p class="stat-value">45</p>
+                    <p class="stat-foot">42 activas · 3 inactivas</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 12l2 2 4-4"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <p class="stat-label">Asesorías</p>
+                    <p class="stat-value">18</p>
+                    <p class="stat-foot">15 activas · 3 inactivas</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3l7 3v5c0 4.4-2.9 8.2-7 9.5C7.9 19.2 5 15.4 5 11V6l7-3z"/><path d="M9 12l2 2 4-4"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <p class="stat-label">Roles configurados</p>
+                    <p class="stat-value">5</p>
+                    <p class="stat-foot">3 personalizados · 2 de sistema</p>
+                </article>
+            </section>
+
+            <!-- Aviso de versión estática -->
+            <div class="alert alert-info" role="alert" style="margin-top: 2rem;">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>
+                </svg>
+                <span><strong>Versión estática de demostración.</strong> Este es un preview visual del sistema sin funcionalidad backend. Los datos mostrados son ejemplos.</span>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../assets/js/app.js"></script>
+<script>
+// Script para acordeón del sidebar
+document.addEventListener('DOMContentLoaded', function() {
+    const triggers = document.querySelectorAll('[data-sidebar-toggle]');
+    
+    triggers.forEach(trigger => {
+        trigger.addEventListener('click', function() {
+            const isExpanded = this.getAttribute('aria-expanded') === 'true';
+            const submenu = this.nextElementSibling;
+            
+            // Toggle estado
+            this.setAttribute('aria-expanded', !isExpanded);
+            
+            if (!isExpanded) {
+                this.classList.add('is-active');
+                submenu.classList.add('is-open');
+                submenu.style.maxHeight = submenu.scrollHeight + 'px';
+            } else {
+                this.classList.remove('is-active');
+                submenu.classList.remove('is-open');
+                submenu.style.maxHeight = '0';
+            }
+        });
+    });
+    
+    // Auto-abrir grupos que tengan enlaces activos
+    document.querySelectorAll('.sidebar-submenu').forEach(submenu => {
+        if (submenu.querySelector('a.active')) {
+            const trigger = submenu.previousElementSibling;
+            trigger.setAttribute('aria-expanded', 'true');
+            trigger.classList.add('is-active');
+            submenu.classList.add('is-open');
+            submenu.style.maxHeight = submenu.scrollHeight + 'px';
+        }
+    });
+});
+</script>
+</body>
+</html>
